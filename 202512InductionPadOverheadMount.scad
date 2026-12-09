@@ -16,17 +16,39 @@ induction_pad = [90.8, 10.4]; // IKEA LIVBOJ (Type: E2311-C)
 iphone = [78, 12.2, 5]; // 12 + case
 sony = [78.8, 12.8, 3]; // xperia 1 VI + case
 
-module board_mount(width = 30, height = 60) {
+module board_mount(width = 30, height = 60+3.5) {
   union() {
     translate(v=[0, 0, width + 5]) difference() {
-        vertical_mount(width=width, height=height, board_thickness=23.8);
+        vertical_mount(width=width, height=height, board_thickness=20.5 + 2.8);
         for (i = [0:1])
-          translate(v=[15, 3.2, 10 + (i * 20)]) rotate(a=-90, v=[1, 0, 0]) screw(3.5, 12, true);
+          translate(v=[width/2, 3.2, 10 + (i * 20)]) rotate(a=-90, v=[1, 0, 0]) screw(3.5, 12, true);
       }
 
     difference() {
       cube(size=[width, 3.5, width], center=false);
-      translate(v=[15, 3.2, 15]) rotate(a=-90, v=[1, 0, 0]) screw(3.5, 12, true);
+      translate(v=[width / 2, 3.2, width / 2]) rotate(a= -90, v=[1, 0, 0]) screw(3.5, 12, true);
+    }
+
+    // top screws
+    translate(v = [0, -16, height + width + 5]) difference() {
+      cube(size = [width, 16 + 3.5, 3.5], center = false);
+      for (i=[0:1])
+        translate(v=[7 + (width - 14) * i, 8, 3.5]) screw(3.5, 12, true);
+    }
+
+    // cable guide
+    translate(v = [width/3*2, 10, height+width+5+3.5]) rotate([90, 0, 90]) linear_extrude(height=width/3) {
+      translate(v = [0, 5 / 2 - .2]) difference() {
+        hull() {
+          square(size = [7.5, 5 - .1], center = true);
+          translate(v = [0, 7.5 / 2, 0]) circle(r = 7.5 / 2);
+        }
+        hull() {
+          square(size = 5, center = true);
+          translate(v = [0, 5 / 2 + 1, 0]) circle(r = 5 / 2);
+        }
+        translate(v = [1, 0]) square(size = 3.3, center = false);
+      }
     }
   }
 }
