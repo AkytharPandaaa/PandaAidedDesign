@@ -8,7 +8,8 @@ CHAMFER = 1.5;
 SCREW_OD = 3.5;
 $fn = $preview ? 25 : 125;
 
-BOARD_THICKNESS = 20.8;
+//BOARD_THICKNESS = 20.8; // bed short side
+BOARD_THICKNESS = 20.5; // bed long side
 MOUNT_HEIGHT = 20;
 
 module top_mount() {
@@ -118,7 +119,6 @@ module shower_backet() {
   tube_od = 16;
   depth = 40;
   width = 50;
-  
 
     difference() {
       union() {
